@@ -1,0 +1,13 @@
+{
+  "farms": [
+    "Riverbend Trout",
+    "Coastal Salmon Co",
+    "Inland Tilapia Farms"
+  ],
+  "local_avg_accuracy": 0.4594,
+  "federated_avg_accuracy": 0.6872,
+  "pooled_avg_accuracy": 0.6872,
+  "improvement_vs_local": 0.2278,
+  "gap_to_pooled": 0.0,
+  "rounds": 5
+}
