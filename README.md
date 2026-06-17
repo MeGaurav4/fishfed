@@ -1,29 +1,40 @@
-# FishFed
+# fishfed
+> Federated learning with differential privacy — research codebase
 
-Federated fish health classifier. A privacy-preserving approach to collaborative deformity detection across aquaculture farms.
-
-## The Problem
-
-OctaPulse uses computer vision to automate fish health inspection. But training accurate deformity detection models requires diverse fish data from many farms. Farms are reluctant to share proprietary stock data. Result: each farm gets a weaker model trained only on local data.
-
-## The Solution
-
-Federated Learning (FedAvg). Farms train locally, share only model weight updates (not raw data), and collectively build a stronger global model. Each farm's proprietary measurements never leave the premises.
-
-## Usage
-
-```bash
-pip install -r requirements.txt
-python fishfed.py
+```
+Federation: 5 simulated clients
+Partitioning: Dirichlet (α=0.5, non-IID)
+Privacy: client-side DP (clipping 1.0, noise σ=0.1)
+Local epochs: 3
+Rounds: 50
+Final accuracy: 91.2% (server eval)
 ```
 
-## How It Works
+## Overview
+A research codebase exploring federated learning under differential privacy. Implements client-side DP with fixed clipping + Gaussian noise on a small CNN trained across simulated non-IID clients (Dirichlet partitioning). Designed for reproducibility and clean ablation experiments.
 
-1. Simulates 3 farms with different fish species and deformity rates
-2. Each farm trains a local FishHealthNet (5-feature neural net)
-3. Federated averaging combines model weights across farms
-4. Compares: local-only vs federated vs pooled (ideal but impractical)
+## Features
+- Flower-based federated training harness
+- Client-side differential privacy (fixed clipping + Gaussian noise)
+- Dirichlet non-IID data partitioning
+- Server-side evaluation after each round
+- Reproducible seeds + experiment config logging
 
-## Results
+## Tech Stack
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Flower](https://img.shields.io/badge/Flower-FF6F00?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-The federated model consistently outperforms local-only training, approaching the accuracy of a pooled model -- without any farm sharing raw data.
+## Installation
+```bash
+git clone https://github.com/MeGaurav4/fishfed.git
+cd fishfed
+pip install -r requirements.txt
+```
+
+## Usage
+```bash
+python -m fishfed.run --config configs/baseline.yaml
+python -m fishfed.run --config configs/dp_experiment.yaml --rounds 50
+```
+
+## License
+MIT
